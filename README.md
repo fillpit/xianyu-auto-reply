@@ -141,6 +141,25 @@ bash build.sh rebuild
 | `bash build.sh logs` | 查看日志 |
 | `bash build.sh status` | 查看状态 |
 
+### 手动构建并发布 Docker 镜像
+
+在 GitHub 仓库的 **Actions → Publish Docker images → Run workflow** 中选择分支并填写镜像标签（默认 `latest`），即可手动构建并发布四个应用镜像到 GitHub Container Registry（GHCR）。每个镜像也会同时发布一个 `sha-<提交号>` 标签：
+
+| 服务 | 镜像 |
+| --- | --- |
+| 后端 | `ghcr.io/fillpit/xianyu-auto-reply-backend-web` |
+| WebSocket | `ghcr.io/fillpit/xianyu-auto-reply-websocket` |
+| 调度器 | `ghcr.io/fillpit/xianyu-auto-reply-scheduler` |
+| 前端 | `ghcr.io/fillpit/xianyu-auto-reply-frontend` |
+
+拉取指定标签的镜像示例：
+
+```bash
+docker pull ghcr.io/fillpit/xianyu-auto-reply-backend-web:latest
+```
+
+镜像访问权限由 GHCR 软件包的可见性设置决定；私有镜像需要先登录 GHCR。
+
 ### 极验配置（可选）
 
 极验接入参数见 [环境变量示例](backend-web/.env.example)。Docker 在原部署目录的 `.env` 配置，远程数据库部署使用 `.env.remote`。源码和桌面启动器使用 `backend-web/.env`，返佣子系统使用 `promotion/backend/.env`。未配置的项沿用原默认值。修改后重新创建 Docker 应用容器，或重启对应的源码服务。
